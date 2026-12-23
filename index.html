@@ -4,16 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Bhok Lagyo Rakshi — Nepali & North Indian kitchen in Fukushima, Osaka. Dal bhat, momo, curry & naan. Lunch 11:00–15:00, dinner 17:00–22:30.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Bhok Lagyo Rakshi — Nepali & North Indian kitchen in Fukushima, Osaka. Full menu: tandoori grill, momo, choila, dal bhat, curry & cheese naan. Lunch 11:00–15:00, dinner 17:00–22:30. 06-6110-5474.">
+<meta property="og:title" content="Bhok Lagyo Rakshi — Nepali & Indian Kitchen, Fukushima Osaka">
+<meta property="og:description" content="Come hungry, leave happy. Momo, dal bhat thali, curry and fresh cheese naan, one stop from Umeda.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMFqynRIvYqs-_KYUeJtL-e5fYRqf24ikjdyp9Hzwd09xTqQLT4P8FMxTymRGBN6iLnThj18CsmOWzeZz1D8EabQqiWyJy61ehFE7Iy_uB4XwYcbtRqJIbI5Yy9naZvLZIWWX99ng">
+<link rel="icon" href="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMFqynRIvYqs-_KYUeJtL-e5fYRqf24ikjdyp9Hzwd09xTqQLT4P8FMxTymRGBN6iLnThj18CsmOWzeZz1D8EabQqiWyJy61ehFE7Iy_uB4XwYcbtRqJIbI5Yy9naZvLZIWWX99ng">
 <title>Bhok Lagyo Rakshi — Nepali & Indian Kitchen, Fukushima Osaka</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Archivo:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Bhok Lagyo Rakshi",
+"servesCuisine":["Nepalese","Indian"],"priceRange":"¥1,000–¥2,000","telephone":"+81-6-6110-5474",
+"address":{"@type":"PostalAddress","streetAddress":"1F, 7-13-2 Fukushima","addressLocality":"Fukushima-ku, Osaka","postalCode":"553-0003","addressCountry":"JP"},
+"geo":{"@type":"GeoCoordinates","latitude":34.698798,"longitude":135.486168},
+"openingHoursSpecification":[
+ {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"15:00"},
+ {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"17:00","closes":"22:30"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"92"}}
+</script>
 <style>
 :root{
-  --ink:#17100b; --ink2:#211710; --paper:#f7ead9; --paper2:#efe0c9;
-  --marigold:#f2a81d; --chili:#c62f1d; --leaf:#5d7a3a; --muted:#c9b299;
+  --ink:#17100b; --ink2:#211710; --paper:#f7ead9;
+  --marigold:#f2a81d; --chili:#c62f1d; --leaf:#7dc24d; --muted:#c9b299;
   --line:rgba(247,234,217,.16);
 }
 *{box-sizing:border-box}
@@ -23,73 +37,142 @@ body{margin:0;background:var(--ink);color:var(--paper);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+::selection{background:var(--marigold);color:#241505}
+.page{display:none}
+.page.active{display:block}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(23,16,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:14px;min-height:60px}
-.brand{font-family:"Gloock",serif;font-size:19px;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
-.brand em{color:var(--marigold);font-style:normal}
-nav{margin-left:auto;display:flex;gap:4px;align-items:center}
-nav a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 10px;border-radius:8px;color:var(--muted)}
-nav a:hover{color:var(--paper)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:6px}
-.lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:700 13px "Archivo",sans-serif;padding:9px 13px;min-height:36px;cursor:pointer}
+.top{position:sticky;top:0;z-index:40;background:rgba(23,16,11,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 42%;
+  border:2px solid var(--marigold);flex:none;background:#f3e2c2}
+.brand .bname{font-family:"Gloock",serif;font-size:18.5px;letter-spacing:.02em;white-space:nowrap;line-height:1.15}
+.brand .bname em{color:var(--marigold);font-style:normal}
+.brand .bsub{display:block;font-family:"Archivo","Noto Sans JP",sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.09em;color:var(--muted);text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+nav a.pagelink{text-decoration:none;font-weight:700;font-size:15px;padding:11px 13px;border-radius:999px;color:var(--muted);white-space:nowrap}
+nav a.pagelink:hover{color:var(--paper)}
+nav a.pagelink[aria-current="page"]{background:rgba(242,168,29,.16);color:var(--marigold)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:6px;flex:none}
+.lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:700 13px "Archivo",sans-serif;padding:9px 12px;min-height:36px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--marigold);color:#241505}
-.call-btn{background:var(--chili);color:#fff!important;border-radius:999px;padding:10px 16px!important;margin-left:6px;white-space:nowrap}
-@media(max-width:640px){nav a.hide-s{display:none}.brand{font-size:16px}}
+.call-btn{background:var(--chili);color:#fff!important;border-radius:999px;padding:11px 17px;margin-left:6px;
+  white-space:nowrap;font-weight:800;font-size:14.5px;text-decoration:none;flex:none}
+@media(max-width:760px){
+  .brand .bsub{display:none}.brand .bname{font-size:15px}.brand img{width:42px;height:42px}
+  nav a.pagelink{padding:10px 9px;font-size:14px}
+  .lang button{padding:8px 9px}.call-btn{display:none}
+}
+@media(max-width:420px){.brand .bname{display:none}}
 
 /* hero */
-.hero{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;overflow:hidden}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,11,.25) 0%,rgba(23,16,11,0) 34%,rgba(23,16,11,.72) 72%,var(--ink) 100%)}
-.hero-in{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:44px}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(23,16,11,.72);border:1px solid var(--line);
-  border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.hero{position:relative;min-height:min(92svh,820px);display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,11,.42) 0%,rgba(23,16,11,.05) 36%,rgba(23,16,11,.76) 74%,var(--ink) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:46px}
+.hero-logo{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:center 42%;
+  border:3px solid var(--marigold);background:#f3e2c2;margin-bottom:20px;
+  box-shadow:0 14px 38px rgba(0,0,0,.5)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(23,16,11,.74);border:1px solid var(--line);
+  border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;letter-spacing:.03em}
 .dot{width:9px;height:9px;border-radius:50%;background:#8a7a63;flex:none}
-.dot.open{background:#7dc24d;box-shadow:0 0 0 4px rgba(125,194,77,.22)}
-h1{font-family:"Gloock",serif;font-weight:400;font-size:clamp(46px,9.5vw,104px);line-height:.98;margin:18px 0 6px;letter-spacing:.01em}
+.dot.open{background:var(--leaf);box-shadow:0 0 0 4px rgba(125,194,77,.22)}
+h1{font-family:"Gloock",serif;font-weight:400;font-size:clamp(48px,9.5vw,108px);line-height:.97;margin:18px 0 6px;letter-spacing:.01em}
 h1 .accent{color:var(--marigold)}
-.hero p.lead{font-size:clamp(17px,2.6vw,22px);line-height:1.5;max-width:620px;margin:10px 0 26px;color:#f3e4cd}
+.hero p.lead{font-size:clamp(17px,2.6vw,22px);line-height:1.55;max-width:640px;margin:12px 0 26px;color:#f3e4cd}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;
-  padding:15px 24px;border-radius:999px;min-height:52px}
+  padding:15px 25px;border-radius:999px;min-height:52px;border:0;cursor:pointer;font-family:inherit}
 .btn.primary{background:var(--marigold);color:#241505}
-.btn.ghost{border:1.5px solid rgba(247,234,217,.55);color:var(--paper);background:rgba(23,16,11,.35)}
+.btn.ghost{border:1.5px solid rgba(247,234,217,.55);color:var(--paper);background:rgba(23,16,11,.38)}
 .btn:active{transform:translateY(1px)}
-.hero-meta{margin-top:22px;font-size:14px;color:var(--muted);font-weight:600}
-
-/* name strip */
-.name-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
-.name-in{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.name-cell{padding:30px 26px 30px 0}
-.name-cell+.name-cell{border-left:1px solid var(--line);padding-left:26px}
-.name-cell .word{font-family:"Gloock",serif;font-size:clamp(26px,4vw,38px);color:var(--marigold)}
-.name-cell p{margin:8px 0 0;color:var(--muted);line-height:1.65;font-size:15.5px}
-@media(max-width:640px){.name-in{grid-template-columns:1fr}.name-cell{padding:22px 0}
-  .name-cell+.name-cell{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:14.5px;color:#e8d5b8;font-weight:600}
+.hero-facts .stars{color:var(--marigold);letter-spacing:.12em}
 
 /* sections */
 section{padding:72px 0}
-.kicker{color:var(--chili);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin:0 0 10px}
-h2{font-family:"Gloock",serif;font-weight:400;font-size:clamp(32px,5.4vw,52px);line-height:1.08;margin:0 0 14px}
-.sub{color:var(--muted);line-height:1.7;max-width:640px;margin:0 0 36px;font-size:16.5px}
+.kicker{color:var(--marigold);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:12.5px;margin:0 0 11px}
+h2{font-family:"Gloock",serif;font-weight:400;font-size:clamp(33px,5.4vw,54px);line-height:1.08;margin:0 0 15px}
+.sub{color:var(--muted);line-height:1.72;max-width:660px;margin:0 0 38px;font-size:16.5px}
+.page-head{padding:52px 0 8px}
 
+/* category tiles (home) */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat-tile{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;min-height:168px;
+  display:flex;align-items:flex-end;border:1px solid var(--line)}
+.cat-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cat-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,11,.05) 30%,rgba(23,16,11,.88) 100%)}
+.cat-tile .ct{position:relative;z-index:2;padding:18px}
+.cat-tile .ct b{font-size:20px;display:block;line-height:1.25}
+.cat-tile .ct span{color:var(--marigold);font-weight:700;font-size:13px}
+@media(max-width:860px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cats{grid-template-columns:1fr}.cat-tile{min-height:132px}}
+
+/* dish cards */
 .dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.dish{background:var(--ink2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.dish img{width:100%;height:230px;object-fit:cover}
-.dish .body{padding:20px 20px 22px}
-.dish h3{margin:0 0 4px;font-size:20px}
-.dish .jp{color:var(--marigold);font-weight:700;font-size:13.5px;margin:0 0 10px}
-.dish p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
-@media(max-width:820px){.dishes{grid-template-columns:1fr}.dish img{height:210px}}
-.menu-note{margin-top:22px;border:1px dashed rgba(242,168,29,.5);border-radius:16px;padding:18px 20px;
+.dish{background:var(--ink2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.dish .ph{position:relative}
+.dish img{width:100%;height:212px;object-fit:cover;background:#2b1d12}
+.dish .num{position:absolute;top:12px;left:12px;background:rgba(23,16,11,.85);border:1px solid rgba(242,168,29,.55);
+  color:var(--marigold);font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px}
+.dish .body{padding:16px 18px 19px}
+.dish h3{margin:0;font-size:18.5px;line-height:1.3}
+.dish .alt{color:var(--marigold);font-weight:700;font-size:13.5px;margin:4px 0 0}
+.dish .catlabel{color:#9d8668;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:9px 0 0}
+@media(max-width:900px){.dishes{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.dishes{grid-template-columns:1fr 1fr;gap:12px}.dish img{height:132px}
+  .dish h3{font-size:15.5px}.dish .body{padding:12px 13px 14px}}
+.photo-note{color:#9d8668;font-size:13px;margin:18px 0 0;line-height:1.6}
+.menu-note{margin-top:24px;border:1px dashed rgba(242,168,29,.5);border-radius:16px;padding:19px 21px;
   display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:rgba(242,168,29,.06)}
-.menu-note p{margin:0;line-height:1.6;color:#f3e4cd;max-width:640px}
+.menu-note p{margin:0;line-height:1.62;color:#f3e4cd;max-width:660px}
 .menu-note a{font-weight:800;color:var(--marigold);text-decoration:none;padding:10px 4px;white-space:nowrap}
 
+/* menu page */
+.menu-tools{position:sticky;top:66px;z-index:30;background:rgba(23,16,11,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--ink2);color:var(--muted);
+  font:700 13.5px "Archivo","Noto Sans JP",sans-serif;border-radius:999px;padding:10px 15px;min-height:42px;cursor:pointer}
+.chip:hover{color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--marigold);border-color:var(--marigold);color:#241505}
+.search-row{display:flex;gap:10px;margin-top:12px;align-items:center}
+.search{flex:1;min-width:0;background:var(--ink2);border:1px solid var(--line);border-radius:999px;
+  color:var(--paper);font:600 15px "Archivo","Noto Sans JP",sans-serif;padding:13px 19px;min-height:48px}
+.search::placeholder{color:#9d8668}
+.count{color:var(--muted);font-weight:700;font-size:13.5px;white-space:nowrap}
+.menu-cat{padding:44px 0 6px}
+.menu-cat h2{font-size:clamp(27px,4.4vw,40px);margin-bottom:8px}
+.menu-cat .sub{margin-bottom:24px}
+.no-results{display:none;padding:44px 0 60px;color:var(--muted);font-size:16px;line-height:1.7}
+
+/* feature split / about */
+.feature{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feature-in{display:grid;grid-template-columns:1.05fr 1fr;gap:46px;align-items:center}
+.feature img.main{width:100%;height:100%;min-height:340px;max-height:540px;object-fit:cover;border-radius:22px}
+.feature ul{list-style:none;margin:22px 0 30px;padding:0;display:grid;gap:15px}
+.feature li{display:flex;gap:13px;line-height:1.62;color:#e8d5b8;font-size:16px}
+.feature li b{color:var(--paper)}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(242,168,29,.16);color:var(--marigold);
+  display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:1px}
+@media(max-width:860px){.feature-in{grid-template-columns:1fr}.feature img.main{min-height:250px}}
+.about-logo-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.about-logo-row img{width:118px;height:118px;border-radius:50%;object-fit:cover;object-position:center 42%;
+  border:3px solid var(--marigold);background:#f3e2c2}
+.name-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+.name-in{display:grid;grid-template-columns:1fr 1fr}
+.name-cell{padding:32px 28px 32px 0}
+.name-cell+.name-cell{border-left:1px solid var(--line);padding-left:28px}
+.name-cell .word{font-family:"Gloock",serif;font-size:clamp(25px,4vw,37px);color:var(--marigold)}
+.name-cell p{margin:9px 0 0;color:var(--muted);line-height:1.68;font-size:15.5px}
+@media(max-width:640px){.name-in{grid-template-columns:1fr}.name-cell{padding:23px 0}
+  .name-cell+.name-cell{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+
 /* hours + visit */
-.split{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+.split{display:grid;grid-template-columns:1fr 1.12fr;gap:46px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 .hours{width:100%;border-collapse:collapse;font-size:16px}
 .hours th,.hours td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -101,20 +184,54 @@ h2{font-family:"Gloock",serif;font-weight:400;font-size:clamp(32px,5.4vw,52px);l
   border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px;letter-spacing:.05em}
 .big-times{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 26px}
 .time-box{flex:1;min-width:150px;background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.time-box .t{font-family:"Gloock",serif;font-size:30px;color:var(--marigold)}
-.time-box .l{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
-
+.time-box .t{font-family:"Gloock",serif;font-size:29px;color:var(--marigold)}
+.time-box .l{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
 .visit-card{background:var(--ink2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .visit-card iframe{width:100%;height:300px;border:0;display:block;filter:saturate(.85)}
 .visit-body{padding:22px}
-.visit-body p{margin:0 0 6px;line-height:1.7}
+.visit-body p{margin:0 0 7px;line-height:1.72}
 .visit-body .addr-jp{color:var(--muted)}
 .visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .visit-actions .btn{padding:13px 20px;font-size:15px;min-height:48px}
 
-footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);font-size:14px;line-height:1.7}
-footer .brand{color:var(--paper)}
-.foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:baseline}
+/* closing CTA */
+.closing{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.closing img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.closing::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,16,11,.92) 0%,rgba(23,16,11,.72) 55%,rgba(23,16,11,.35) 100%)}
+.closing-in{position:relative;z-index:2;padding-top:84px;padding-bottom:84px}
+.closing h2{max-width:560px}
+.closing p{color:#f3e4cd;line-height:1.68;max-width:520px;margin:0 0 28px;font-size:16.5px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--muted);font-size:14px;line-height:1.75}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 42%;
+  border:2px solid var(--marigold);background:#f3e2c2}
+footer .bname{font-family:"Gloock",serif;color:var(--paper);font-size:21px}
+footer .bname em{color:var(--marigold);font-style:normal}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot-grid h4{margin:0 0 10px;color:var(--paper);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.foot-grid a{text-decoration:none}
+.foot-grid a:hover{color:var(--marigold)}
+.foot-base{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px;color:#9d8668}
+@media(max-width:720px){.foot-grid{grid-template-columns:1fr}}
+
+/* mobile call bar */
+.callbar{display:none}
+@media(max-width:640px){
+  body{padding-bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(23,16,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .callbar a{text-align:center;text-decoration:none;font-weight:800;font-size:15.5px;border-radius:999px;padding:14px 8px;min-height:50px}
+  .callbar .c1{background:var(--chili);color:#fff}
+  .callbar .c2{background:var(--marigold);color:#241505}
+  .menu-tools{top:66px}
+}
+@media(max-width:640px){
+  .hero{min-height:0}
+  .hero-in{padding-top:44px;padding-bottom:38px}
+  .hero-logo{width:84px;height:84px;margin-bottom:16px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -122,11 +239,15 @@ footer .brand{color:var(--paper)}
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top">Bhok Lagyo <em>Rakshi</em></a>
+    <a class="brand" href="#home" aria-label="Bhok Lagyo Rakshi — home">
+      <img src="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMFqynRIvYqs-_KYUeJtL-e5fYRqf24ikjdyp9Hzwd09xTqQLT4P8FMxTymRGBN6iLnThj18CsmOWzeZz1D8EabQqiWyJy61ehFE7Iy_uB4XwYcbtRqJIbI5Yy9naZvLZIWWX99ng" alt="Bhok Lagyo Rakshi logo">
+      <span><span class="bname">Bhok Lagyo <em>Rakshi</em></span>
+      <span class="bsub" data-en="Charcoal-grilled spice dining" data-ja="炭焼きスパイス食堂">Charcoal-grilled spice dining</span></span>
+    </a>
     <nav>
-      <a class="hide-s" href="#food" data-en="Food" data-ja="料理">Food</a>
-      <a class="hide-s" href="#hours" data-en="Hours" data-ja="営業時間">Hours</a>
-      <a class="hide-s" href="#visit" data-en="Find us" data-ja="アクセス">Find us</a>
+      <a class="pagelink" href="#home" data-page="home" data-en="Home" data-ja="ホーム">Home</a>
+      <a class="pagelink" href="#menu" data-page="menu" data-en="Menu" data-ja="メニュー">Menu</a>
+      <a class="pagelink" href="#about" data-page="about" data-en="About Us" data-ja="お店について">About Us</a>
       <span class="lang" role="group" aria-label="Language">
         <button id="lang-en" aria-pressed="true">EN</button>
         <button id="lang-ja" aria-pressed="false">日本語</button>
@@ -136,88 +257,149 @@ footer .brand{color:var(--paper)}
   </div>
 </header>
 
-<div class="hero" id="top">
-  <img class="bg" src="https://miro.medium.com/v2/resize:fit:1200/1*a2uFFaJWpMuwWIs8P8Rt0A.jpeg" alt="Indian curry dishes in metal bowls on a wooden table">
+<!-- ============ HOME ============ -->
+<main class="page" id="page-home">
+<div class="hero">
+  <img class="bg" src="https://img.veenaworld.com/wp-content/uploads/2022/04/Dal-Bhat.jpg" alt="Nepali dal bhat thali — rice, lentil dal, vegetable curries, greens and papad on a brass plate">
   <div class="wrap hero-in">
-    <span class="pill"><span class="dot" id="open-dot"></span><span id="open-text">Fukushima, Osaka</span></span>
+    <img class="hero-logo" src="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMFqynRIvYqs-_KYUeJtL-e5fYRqf24ikjdyp9Hzwd09xTqQLT4P8FMxTymRGBN6iLnThj18CsmOWzeZz1D8EabQqiWyJy61ehFE7Iy_uB4XwYcbtRqJIbI5Yy9naZvLZIWWX99ng" alt="Bhok Lagyo Rakshi logo — ボクラギョロクシー, charcoal-grilled spice dining hall">
+    <div><span class="pill"><span class="dot" id="open-dot"></span><span id="open-text">Fukushima, Osaka</span></span></div>
     <h1>Bhok Lagyo<br><span class="accent">Rakshi</span></h1>
-    <p class="lead" data-en="A Nepali &amp; North Indian kitchen in Fukushima, Osaka — steaming momo, dal bhat thali, curry with fresh naan, and a warm welcome, one stop from Umeda."
-       data-ja="大阪・福島のネパール＆北インド料理のお店。蒸したてモモ、ダルバート、カレーと焼きたてナンでお迎えします。梅田から一駅です。">A Nepali &amp; North Indian kitchen in Fukushima, Osaka — steaming momo, dal bhat thali, curry with fresh naan, and a warm welcome, one stop from Umeda.</p>
+    <p class="lead" data-en="A Nepali &amp; North Indian kitchen in Fukushima, Osaka — steaming momo, dal bhat thali, curry with fresh cheese naan, and a warm welcome, one stop from Umeda."
+       data-ja="大阪・福島のネパール＆北インド料理のお店。蒸したてモモ、ダルバート、カレーと焼きたてチーズナンでお迎えします。梅田から一駅です。">A Nepali &amp; North Indian kitchen in Fukushima, Osaka — steaming momo, dal bhat thali, curry with fresh cheese naan, and a warm welcome, one stop from Umeda.</p>
     <div class="cta">
-      <a class="btn primary" href="tel:+81661105474">☎ 06-6110-5474</a>
+      <a class="btn primary" href="#menu" data-en="See the full menu" data-ja="メニューを見る">See the full menu</a>
+      <a class="btn ghost" href="tel:+81661105474">☎ 06-6110-5474</a>
       <a class="btn ghost" href="https://maps.app.goo.gl/sQ5FSdVissFFKK1B9" target="_blank" rel="noopener"
          data-en="Get directions →" data-ja="道順を見る →">Get directions →</a>
     </div>
-    <p class="hero-meta" data-en="★ 4.5 · 92 Google reviews · ¥1,000–2,000 · Dine-in &amp; takeaway" data-ja="★ 4.5 · Googleレビュー92件 · ¥1,000–2,000 · 店内飲食＆テイクアウト">★ 4.5 · 92 Google reviews · ¥1,000–2,000 · Dine-in &amp; takeaway</p>
-    <p class="hero-meta" data-en="Lunch 11:00–15:00 · Dinner 17:00–22:30 · Fukushima 7-13-2, Osaka"
-       data-ja="ランチ 11:00–15:00 · ディナー 17:00–22:30 · 大阪市福島区福島7-13-2">Lunch 11:00–15:00 · Dinner 17:00–22:30 · Fukushima 7-13-2, Osaka</p>
-  </div>
-</div>
-
-<div class="name-strip">
-  <div class="wrap name-in">
-    <div class="name-cell">
-      <div class="word">भोक लाग्यो · Bhok lagyo</div>
-      <p data-en="In Nepali it simply means “I’m hungry.” That’s the whole idea of this place — come hungry, leave happy."
-         data-ja="ネパール語で「お腹がすいた」という意味。その言葉どおり、空腹で来て、満足して帰れるお店です。">In Nepali it simply means “I’m hungry.” That’s the whole idea of this place — come hungry, leave happy.</p>
-    </div>
-    <div class="name-cell">
-      <div class="word">रक्सी · Rakshi</div>
-      <p data-en="Rakshi is Nepal’s traditional spirit, shared with food and friends back home. Ask us what’s pouring with dinner."
-         data-ja="ラクシはネパールの伝統的なお酒。食事や仲間と一緒に楽しむものです。ディナーのお供にどうぞ。">Rakshi is Nepal’s traditional spirit, shared with food and friends back home. Ask us what’s pouring with dinner.</p>
+    <div class="hero-facts">
+      <span><span class="stars">★★★★★</span> <span data-en="4.5 · 92 Google reviews" data-ja="4.5 · Google口コミ92件">4.5 · 92 Google reviews</span></span>
+      <span data-en="¥1,000–2,000 per person" data-ja="1人あたり ¥1,000〜2,000">¥1,000–2,000 per person</span>
+      <span data-en="Dine-in &amp; takeaway" data-ja="店内飲食・テイクアウト">Dine-in &amp; takeaway</span>
     </div>
   </div>
 </div>
 
-<section id="food">
+<section>
   <div class="wrap">
-    <p class="kicker" data-en="From the kitchen" data-ja="キッチンから">From the kitchen</p>
-    <h2 data-en="A taste of Nepal &amp; North India" data-ja="ネパールと北インドの味">A taste of Nepal &amp; North India</h2>
-    <p class="sub" data-en="Home-style Nepali cooking next to the North Indian curries Osaka loves. Spice it mild for lunch, or ask for it the way we eat it at home."
-       data-ja="家庭の味のネパール料理と、大阪で愛される北インドカレー。辛さはお好みに合わせてどうぞ。">Home-style Nepali cooking next to the North Indian curries Osaka loves. Spice it mild for lunch, or ask for it the way we eat it at home.</p>
-
-    <div class="dishes">
-      <article class="dish">
-        <img src="https://foodsadventures.com/wp-content/uploads/2026/07/nepalese-momo-serving.jpg" alt="Steamed momo dumplings arranged around a bowl of tomato achar">
-        <div class="body">
-          <h3>Momo</h3>
-          <p class="jp">モモ</p>
-          <p data-en="Nepal’s beloved dumplings, steamed to order and served with tomato–sesame achar for dipping. Start here."
-             data-ja="ネパール国民食の蒸し餃子。トマトとゴマのアチャール（タレ）でどうぞ。まずはこれから。">Nepal’s beloved dumplings, steamed to order and served with tomato–sesame achar for dipping. Start here.</p>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="https://feastandflight.com/wp-content/uploads/2021/01/Indian-Butter-Chicken-with-Naan.jpg" alt="Butter chicken curry with cream and coriander, served with naan">
-        <div class="body">
-          <h3>Curry &amp; Naan</h3>
-          <p class="jp">カレー＆ナン</p>
-          <p data-en="Rich North Indian curries — butter chicken and friends — with naan baked fresh for every order."
-             data-ja="バターチキンなど濃厚な北インドカレーに、注文ごとに焼くナンを合わせて。">Rich North Indian curries — butter chicken and friends — with naan baked fresh for every order.</p>
-        </div>
-      </article>
-      <article class="dish">
-        <img src="https://tandoormorni.com/wp-content/uploads/2026/08/naan-bread-tandoor-oven-hero-plated.jpg" alt="Fresh naan baking in a glowing tandoor oven">
-        <div class="body">
-          <h3>Cheese Naan</h3>
-          <p class="jp">チーズナン</p>
-          <p data-en="Naan baked fresh in the tandoor, filled with melted cheese — the one reviewers keep coming back for."
-             data-ja="タンドールで焼きたてのナンに、とろけるチーズたっぷり。口コミでも人気の一品です。">Naan baked fresh in the tandoor, filled with melted cheese — the one reviewers keep coming back for.</p>
-        </div>
-      </article>
-    </div>
-
-    <p style="color:var(--muted);font-size:13px;margin:14px 0 0"
-       data-en="Food photos are illustrative."
-       data-ja="料理写真はイメージです。">Food photos are illustrative.</p>
-    <div class="menu-note">
-      <p data-en="Today’s sets, full menu and prices are in the shop — call us and we’ll happily talk you through what’s cooking, lunch sets included."
-         data-ja="本日のセット・全メニュー・価格は店頭でご案内しています。ランチセットの内容もお電話でお気軽にどうぞ。">Today’s sets, full menu and prices are in the shop — call us and we’ll happily talk you through what’s cooking, lunch sets included.</p>
-      <a href="tel:+81661105474" data-en="Ask about the menu →" data-ja="メニューを聞く →">Ask about the menu →</a>
+    <p class="kicker" data-en="Our menu" data-ja="メニュー">Our menu</p>
+    <h2 data-en="77 dishes, nine ways to be hungry" data-ja="77品、9つのカテゴリー">77 dishes, nine ways to be hungry</h2>
+    <p class="sub" data-en="From charcoal-grilled tandoori and steamed momo to dal bhat sets and eight kinds of naan. Pick a category — every dish has its photo on the menu page."
+       data-ja="炭火タンドリーからモモ、ダルバート、8種類のナンまで。カテゴリーを選ぶと、写真付きで全メニューが見られます。">From charcoal-grilled tandoori and steamed momo to dal bhat sets and eight kinds of naan. Pick a category — every dish has its photo on the menu page.</p>
+    <div class="cats">
+      <a class="cat-tile" href="#menu-tandoori">
+        <img src="https://wineroad2.wpenginepowered.com/wp-content/uploads/2025/09/Tandoori-Chicken-990x660.jpg" alt="Tandoori &amp; Grill" loading="lazy">
+        <span class="ct"><b data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</b>
+        <span data-en="11 dishes →" data-ja="11品 →">11 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-momo">
+        <img src="https://vibe.filesafe.space/1774915308397713846/assets/375e65aa-a090-4a32-825c-5fb683c2e8c0.png" alt="Momo" loading="lazy">
+        <span class="ct"><b data-en="Momo" data-ja="モモ">Momo</b>
+        <span data-en="6 dishes →" data-ja="6品 →">6 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-snacks">
+        <img src="https://dpmuf69hx41zt.cloudfront.net/uploads/yala-restaurant/Yala_Restaurant_Chicken_Choila_c88c1c3c45.jpeg" alt="Nepali Snacks &amp; Choila" loading="lazy">
+        <span class="ct"><b data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</b>
+        <span data-en="9 dishes →" data-ja="9品 →">9 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-specials">
+        <img src="https://kierunektalerz.pl/wp-content/uploads/2026/10/chatamari-zdjecie.png" alt="Nepali Specials" loading="lazy">
+        <span class="ct"><b data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</b>
+        <span data-en="11 dishes →" data-ja="11品 →">11 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-salads">
+        <img src="https://static.india.com/wp-content/uploads/2026/01/samosa-recipe.jpg" alt="Salads &amp; Sides" loading="lazy">
+        <span class="ct"><b data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</b>
+        <span data-en="8 dishes →" data-ja="8品 →">8 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-noodles">
+        <img src="https://www.pringleapi.com/Documents/30c58cd6-dc36-46db-9ce9-5489d9cd9065/Everest-Houston-Chowmein-chicken.webp" alt="Noodles &amp; Rice" loading="lazy">
+        <span class="ct"><b data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</b>
+        <span data-en="7 dishes →" data-ja="7品 →">7 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-sets">
+        <img src="https://img.veenaworld.com/wp-content/uploads/2022/04/Dal-Bhat.jpg" alt="Set Meals" loading="lazy">
+        <span class="ct"><b data-en="Set Meals" data-ja="セットメニュー">Set Meals</b>
+        <span data-en="7 dishes →" data-ja="7品 →">7 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-curries">
+        <img src="https://curvycooking.com/recipes/butter-chicken.png" alt="Curries" loading="lazy">
+        <span class="ct"><b data-en="Curries" data-ja="カレー">Curries</b>
+        <span data-en="10 dishes →" data-ja="10品 →">10 dishes →</span></span>
+      </a>
+      <a class="cat-tile" href="#menu-naan">
+        <img src="https://img.menuwing.org/_v/w1920q75/restaurants/cmuitpneq00000agm3lt81975/products/imageurl-a9ea1373-4f24-4cbd-baa5-2d758d5a6867.jpg" alt="Naan" loading="lazy">
+        <span class="ct"><b data-en="Naan" data-ja="ナン">Naan</b>
+        <span data-en="8 dishes →" data-ja="8品 →">8 dishes →</span></span>
+      </a>
     </div>
   </div>
 </section>
 
-<section id="hours" style="padding-top:8px">
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker" data-en="Guest favourites" data-ja="人気メニュー">Guest favourites</p>
+    <h2 data-en="Start with these" data-ja="まずはこれから">Start with these</h2>
+    <p class="sub" data-en="The dishes our reviewers keep coming back for — curry and cheese naan first among them."
+       data-ja="口コミで何度も絶賛される、カレーとチーズナンをはじめとする人気の一皿。">The dishes our reviewers keep coming back for — curry and cheese naan first among them.</p>
+    <div class="dishes">
+      <article class="dish" data-cat="momo" data-search="chicken momo (8 pcs) チキンモモ（8個） momo モモ">
+        <div class="ph"><img src="https://vibe.filesafe.space/1774915308397713846/assets/375e65aa-a090-4a32-825c-5fb683c2e8c0.png" alt="Chicken momo (8 pcs)" loading="lazy"><span class="num">No. 13</span></div>
+        <div class="body">
+          <h3 data-en="Chicken momo (8 pcs)" data-ja="チキンモモ（8個）">Chicken momo (8 pcs)</h3>
+          <p class="alt" data-en="チキンモモ（8個）" data-ja="Chicken momo (8 pcs)">チキンモモ（8個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="cheese naan チーズナン naan ナン">
+        <div class="ph"><img src="https://img.menuwing.org/_v/w1920q75/restaurants/cmuitpneq00000agm3lt81975/products/imageurl-a9ea1373-4f24-4cbd-baa5-2d758d5a6867.jpg" alt="Cheese naan" loading="lazy"><span class="num">No. 75</span></div>
+        <div class="body">
+          <h3 data-en="Cheese naan" data-ja="チーズナン">Cheese naan</h3>
+          <p class="alt" data-en="チーズナン" data-ja="Cheese naan">チーズナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="butter chicken curry バターチキンカレー curries カレー">
+        <div class="ph"><img src="https://curvycooking.com/recipes/butter-chicken.png" alt="Butter chicken curry" loading="lazy"><span class="num">No. 68</span></div>
+        <div class="body">
+          <h3 data-en="Butter chicken curry" data-ja="バターチキンカレー">Butter chicken curry</h3>
+          <p class="alt" data-en="バターチキンカレー" data-ja="Butter chicken curry">バターチキンカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="dal bhat chicken set ダルバートチキンセット set meals セットメニュー">
+        <div class="ph"><img src="https://img.veenaworld.com/wp-content/uploads/2022/04/Dal-Bhat.jpg" alt="Dal bhat chicken set" loading="lazy"><span class="num">No. 57</span></div>
+        <div class="body">
+          <h3 data-en="Dal bhat chicken set" data-ja="ダルバートチキンセット">Dal bhat chicken set</h3>
+          <p class="alt" data-en="ダルバートチキンセット" data-ja="Dal bhat chicken set">ダルバートチキンセット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="chicken choila チキンチョイラ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://dpmuf69hx41zt.cloudfront.net/uploads/yala-restaurant/Yala_Restaurant_Chicken_Choila_c88c1c3c45.jpeg" alt="Chicken choila" loading="lazy"><span class="num">No. 22</span></div>
+        <div class="body">
+          <h3 data-en="Chicken choila" data-ja="チキンチョイラ">Chicken choila</h3>
+          <p class="alt" data-en="チキンチョイラ" data-ja="Chicken choila">チキンチョイラ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="tandoori chicken タンドリーチキン tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://wineroad2.wpenginepowered.com/wp-content/uploads/2025/09/Tandoori-Chicken-990x660.jpg" alt="Tandoori chicken" loading="lazy"><span class="num">No. 3</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori chicken" data-ja="タンドリーチキン">Tandoori chicken</h3>
+          <p class="alt" data-en="タンドリーチキン" data-ja="Tandoori chicken">タンドリーチキン</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+    </div>
+    <div class="cta" style="margin-top:30px">
+      <a class="btn primary" href="#menu" data-en="Browse all 77 dishes" data-ja="全77品を見る">Browse all 77 dishes</a>
+    </div>
+  </div>
+</section>
+
+<section id="hours" style="padding-top:10px">
   <div class="wrap split">
     <div>
       <p class="kicker" data-en="Opening hours" data-ja="営業時間">Opening hours</p>
@@ -265,17 +447,869 @@ footer .brand{color:var(--paper)}
   </div>
 </section>
 
+<div class="closing">
+  <img class="bg" src="https://curvycooking.com/recipes/butter-chicken.png" alt="" aria-hidden="true">
+  <div class="wrap closing-in">
+    <p class="kicker" data-en="Bhok lagyo?" data-ja="お腹、すきましたか？">Bhok lagyo?</p>
+    <h2 data-en="Hungry? That’s exactly how you should arrive." data-ja="空腹こそ、最高の来店理由です。">Hungry? That’s exactly how you should arrive.</h2>
+    <p data-en="Lunch sets from 11:00, dinner and drinks until 22:30. Walk in, or call ahead and we’ll have a table — and the naan — ready."
+       data-ja="ランチは11:00から、ディナーとお酒は22:30まで。ふらっとどうぞ。お電話いただければ、お席とナンをご用意します。">Lunch sets from 11:00, dinner and drinks until 22:30. Walk in, or call ahead and we’ll have a table — and the naan — ready.</p>
+    <div class="cta">
+      <a class="btn primary" href="#menu" data-en="See the menu" data-ja="メニューを見る">See the menu</a>
+      <a class="btn ghost" href="tel:+81661105474">☎ 06-6110-5474</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ============ MENU ============ -->
+<main class="page" id="page-menu">
+  <div class="wrap page-head">
+    <p class="kicker" data-en="Full menu" data-ja="全メニュー">Full menu</p>
+    <h2 data-en="Everything from the kitchen" data-ja="キッチンからの全メニュー">Everything from the kitchen</h2>
+    <p class="sub" style="margin-bottom:22px"
+       data-en="All 77 dishes in nine categories — tandoori grill, momo, Nepali snacks and specials, salads, noodles and rice, set meals, curries and naan. Filter by category or search for a dish."
+       data-ja="9カテゴリー全77品。タンドリー、モモ、ネパールのおつまみとスペシャル、サラダ、麺とご飯、セット、カレー、ナン。カテゴリーや検索で絞り込めます。">All 77 dishes in nine categories — tandoori grill, momo, Nepali snacks and specials, salads, noodles and rice, set meals, curries and naan. Filter by category or search for a dish.</p>
+  </div>
+  <div class="menu-tools">
+    <div class="wrap">
+      <div class="chips" id="chips" role="group" aria-label="Menu categories">
+        <button class="chip" data-filter="all" aria-pressed="true" data-en="All 77" data-ja="全77品">All 77</button>
+        <button class="chip" data-filter="tandoori" aria-pressed="false" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</button>
+        <button class="chip" data-filter="momo" aria-pressed="false" data-en="Momo" data-ja="モモ">Momo</button>
+        <button class="chip" data-filter="snacks" aria-pressed="false" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</button>
+        <button class="chip" data-filter="specials" aria-pressed="false" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</button>
+        <button class="chip" data-filter="salads" aria-pressed="false" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</button>
+        <button class="chip" data-filter="noodles" aria-pressed="false" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</button>
+        <button class="chip" data-filter="sets" aria-pressed="false" data-en="Set Meals" data-ja="セットメニュー">Set Meals</button>
+        <button class="chip" data-filter="curries" aria-pressed="false" data-en="Curries" data-ja="カレー">Curries</button>
+        <button class="chip" data-filter="naan" aria-pressed="false" data-en="Naan" data-ja="ナン">Naan</button>
+      </div>
+      <div class="search-row">
+        <input class="search" id="menu-search" type="search" autocomplete="off"
+               data-en-ph="Search a dish — momo, choila, naan…" data-ja-ph="料理を検索 — モモ、チョイラ、ナン…"
+               placeholder="Search a dish — momo, choila, naan…" aria-label="Search the menu">
+        <span class="count" id="menu-count"></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" id="menu-body">
+    <section class="menu-cat" data-cat="tandoori" id="cat-tandoori">
+      <h2 data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</h2>
+      <p class="sub" data-en="From the charcoal tandoor — marinated, skewered and grilled until the edges char." data-ja="炭火タンドールで焼き上げる、香ばしいグリル料理。">From the charcoal tandoor — marinated, skewered and grilled until the edges char.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="tandoori" data-search="tandoori fish タンドリーフィッシュ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://marketmagazine.com.au/wp-content/uploads/2025/05/shutterstock_1677055597-min-scaled.jpg" alt="Tandoori fish" loading="lazy"><span class="num">No. 1</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori fish" data-ja="タンドリーフィッシュ">Tandoori fish</h3>
+          <p class="alt" data-en="タンドリーフィッシュ" data-ja="Tandoori fish">タンドリーフィッシュ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="seekh kebab シークカバブ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://www.chefedit.com/images/seekh-kebab/hero.jpg" alt="Seekh kebab" loading="lazy"><span class="num">No. 2</span></div>
+        <div class="body">
+          <h3 data-en="Seekh kebab" data-ja="シークカバブ">Seekh kebab</h3>
+          <p class="alt" data-en="シークカバブ" data-ja="Seekh kebab">シークカバブ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="tandoori chicken タンドリーチキン tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://wineroad2.wpenginepowered.com/wp-content/uploads/2025/09/Tandoori-Chicken-990x660.jpg" alt="Tandoori chicken" loading="lazy"><span class="num">No. 3</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori chicken" data-ja="タンドリーチキン">Tandoori chicken</h3>
+          <p class="alt" data-en="タンドリーチキン" data-ja="Tandoori chicken">タンドリーチキン</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="tandoori prawn タンドリー海老 tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://tandoormorni.com/wp-content/uploads/2026/08/tandoori-prawns-hero-plated.jpg" alt="Tandoori prawn" loading="lazy"><span class="num">No. 4</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori prawn" data-ja="タンドリー海老">Tandoori prawn</h3>
+          <p class="alt" data-en="タンドリー海老" data-ja="Tandoori prawn">タンドリー海老</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="chicken tikka チキンティッカ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://www.gotfort.com/pic/800/800/0/images/items/e7e8fb810d3fc86c3ccf239f3f062c70/26122/6b2027ce62257.jpg" alt="Chicken tikka" loading="lazy"><span class="num">No. 5</span></div>
+        <div class="body">
+          <h3 data-en="Chicken tikka" data-ja="チキンティッカ">Chicken tikka</h3>
+          <p class="alt" data-en="チキンティッカ" data-ja="Chicken tikka">チキンティッカ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="garlic tikka ガーリックティッカ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://www.gotfort.com/pic/800/800/0/images/items/e7e8fb810d3fc86c3ccf239f3f062c70/26122/6b2027ce62257.jpg" alt="Garlic tikka" loading="lazy"><span class="num">No. 6</span></div>
+        <div class="body">
+          <h3 data-en="Garlic tikka" data-ja="ガーリックティッカ">Garlic tikka</h3>
+          <p class="alt" data-en="ガーリックティッカ" data-ja="Garlic tikka">ガーリックティッカ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="sausage ソーセージ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://static.vecteezy.com/system/resources/thumbnails/045/873/337/small/grilled-sausages-with-char-marks-and-herbs-free-png.png" alt="Sausage" loading="lazy"><span class="num">No. 7</span></div>
+        <div class="body">
+          <h3 data-en="Sausage" data-ja="ソーセージ">Sausage</h3>
+          <p class="alt" data-en="ソーセージ" data-ja="Sausage">ソーセージ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="fish tikka フィッシュティッカ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://marketmagazine.com.au/wp-content/uploads/2025/05/shutterstock_1677055597-min-scaled.jpg" alt="Fish tikka" loading="lazy"><span class="num">No. 8</span></div>
+        <div class="body">
+          <h3 data-en="Fish tikka" data-ja="フィッシュティッカ">Fish tikka</h3>
+          <p class="alt" data-en="フィッシュティッカ" data-ja="Fish tikka">フィッシュティッカ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="malai tikka マライティッカ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://www.gotfort.com/pic/800/800/0/images/items/e7e8fb810d3fc86c3ccf239f3f062c70/26122/6b2027ce62257.jpg" alt="Malai tikka" loading="lazy"><span class="num">No. 9</span></div>
+        <div class="body">
+          <h3 data-en="Malai tikka" data-ja="マライティッカ">Malai tikka</h3>
+          <p class="alt" data-en="マライティッカ" data-ja="Malai tikka">マライティッカ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="tandoori nankuche タンドリーナンクチェ tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://a.mktgcdn.com/p/TZecwgYPE5lkZTkXpu9xzUq1ARxY_bBHtOYo7T27HEA/2000x2000.jpg" alt="Tandoori nankuche" loading="lazy"><span class="num">No. 10</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori nankuche" data-ja="タンドリーナンクチェ">Tandoori nankuche</h3>
+          <p class="alt" data-en="タンドリーナンクチェ" data-ja="Tandoori nankuche">タンドリーナンクチェ</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="tandoori" data-search="tandoori mix grill タンドリーミックスグリル tandoori &amp; grill タンドリー＆グリル">
+        <div class="ph"><img src="https://a.mktgcdn.com/p/TZecwgYPE5lkZTkXpu9xzUq1ARxY_bBHtOYo7T27HEA/2000x2000.jpg" alt="Tandoori mix grill" loading="lazy"><span class="num">No. 11</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori mix grill" data-ja="タンドリーミックスグリル">Tandoori mix grill</h3>
+          <p class="alt" data-en="タンドリーミックスグリル" data-ja="Tandoori mix grill">タンドリーミックスグリル</p>
+          <p class="catlabel" data-en="Tandoori &amp; Grill" data-ja="タンドリー＆グリル">Tandoori &amp; Grill</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="momo" id="cat-momo">
+      <h2 data-en="Momo" data-ja="モモ">Momo</h2>
+      <p class="sub" data-en="Nepal&#x27;s beloved steamed dumplings, served with achar for dipping." data-ja="ネパール国民食の蒸し餃子。アチャール（タレ）でどうぞ。">Nepal&#x27;s beloved steamed dumplings, served with achar for dipping.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="momo" data-search="chicken momo (4 pcs) チキンモモ（4個） momo モモ">
+        <div class="ph"><img src="https://vibe.filesafe.space/1774915308397713846/assets/375e65aa-a090-4a32-825c-5fb683c2e8c0.png" alt="Chicken momo (4 pcs)" loading="lazy"><span class="num">No. 12</span></div>
+        <div class="body">
+          <h3 data-en="Chicken momo (4 pcs)" data-ja="チキンモモ（4個）">Chicken momo (4 pcs)</h3>
+          <p class="alt" data-en="チキンモモ（4個）" data-ja="Chicken momo (4 pcs)">チキンモモ（4個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="momo" data-search="chicken momo (8 pcs) チキンモモ（8個） momo モモ">
+        <div class="ph"><img src="https://vibe.filesafe.space/1774915308397713846/assets/375e65aa-a090-4a32-825c-5fb683c2e8c0.png" alt="Chicken momo (8 pcs)" loading="lazy"><span class="num">No. 13</span></div>
+        <div class="body">
+          <h3 data-en="Chicken momo (8 pcs)" data-ja="チキンモモ（8個）">Chicken momo (8 pcs)</h3>
+          <p class="alt" data-en="チキンモモ（8個）" data-ja="Chicken momo (8 pcs)">チキンモモ（8個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="momo" data-search="chicken momo (12 pcs) チキンモモ（12個） momo モモ">
+        <div class="ph"><img src="https://vibe.filesafe.space/1774915308397713846/assets/375e65aa-a090-4a32-825c-5fb683c2e8c0.png" alt="Chicken momo (12 pcs)" loading="lazy"><span class="num">No. 14</span></div>
+        <div class="body">
+          <h3 data-en="Chicken momo (12 pcs)" data-ja="チキンモモ（12個）">Chicken momo (12 pcs)</h3>
+          <p class="alt" data-en="チキンモモ（12個）" data-ja="Chicken momo (12 pcs)">チキンモモ（12個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="momo" data-search="aabi momo (4 pcs) アービモモ（4個） momo モモ">
+        <div class="ph"><img src="https://media.prothomalo.com/prothomalo-bangla/2026-09-01/gwtzmmxo/040A0569.jpg" alt="Aabi momo (4 pcs)" loading="lazy"><span class="num">No. 15</span></div>
+        <div class="body">
+          <h3 data-en="Aabi momo (4 pcs)" data-ja="アービモモ（4個）">Aabi momo (4 pcs)</h3>
+          <p class="alt" data-en="アービモモ（4個）" data-ja="Aabi momo (4 pcs)">アービモモ（4個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="momo" data-search="aabi momo (6 pcs) アービモモ（6個） momo モモ">
+        <div class="ph"><img src="https://media.prothomalo.com/prothomalo-bangla/2026-09-01/gwtzmmxo/040A0569.jpg" alt="Aabi momo (6 pcs)" loading="lazy"><span class="num">No. 16</span></div>
+        <div class="body">
+          <h3 data-en="Aabi momo (6 pcs)" data-ja="アービモモ（6個）">Aabi momo (6 pcs)</h3>
+          <p class="alt" data-en="アービモモ（6個）" data-ja="Aabi momo (6 pcs)">アービモモ（6個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="momo" data-search="aabi momo (12 pcs) アービモモ（12個） momo モモ">
+        <div class="ph"><img src="https://media.prothomalo.com/prothomalo-bangla/2026-09-01/gwtzmmxo/040A0569.jpg" alt="Aabi momo (12 pcs)" loading="lazy"><span class="num">No. 17</span></div>
+        <div class="body">
+          <h3 data-en="Aabi momo (12 pcs)" data-ja="アービモモ（12個）">Aabi momo (12 pcs)</h3>
+          <p class="alt" data-en="アービモモ（12個）" data-ja="Aabi momo (12 pcs)">アービモモ（12個）</p>
+          <p class="catlabel" data-en="Momo" data-ja="モモ">Momo</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="snacks" id="cat-snacks">
+      <h2 data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</h2>
+      <p class="sub" data-en="Sadeko salads, fiery choila and snacks made for sharing over drinks." data-ja="サデコやチョイラなど、お酒に合うネパールのおつまみ。">Sadeko salads, fiery choila and snacks made for sharing over drinks.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="snacks" data-search="khaja set カジャセット nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://littlekathmandukitchen.co.uk/images/blogs/2bf79c2eabdaff5a79b195aec7717598.jpg" alt="Khaja set" loading="lazy"><span class="num">No. 18</span></div>
+        <div class="body">
+          <h3 data-en="Khaja set" data-ja="カジャセット">Khaja set</h3>
+          <p class="alt" data-en="カジャセット" data-ja="Khaja set">カジャセット</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="bhatmas sadeko バトマスサデコ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://www.calorie-bank.com/recipe-media/bhatmas-sadeko-with-roasted-soybeans.jpg" alt="Bhatmas sadeko" loading="lazy"><span class="num">No. 19</span></div>
+        <div class="body">
+          <h3 data-en="Bhatmas sadeko" data-ja="バトマスサデコ">Bhatmas sadeko</h3>
+          <p class="alt" data-en="バトマスサデコ" data-ja="Bhatmas sadeko">バトマスサデコ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="chicken sadeko チキンサデコ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://mykathmandukitchen.com/cdn/shop/files/sadeko-chicken-amilo-piro.png?v=1749923825" alt="Chicken sadeko" loading="lazy"><span class="num">No. 20</span></div>
+        <div class="body">
+          <h3 data-en="Chicken sadeko" data-ja="チキンサデコ">Chicken sadeko</h3>
+          <p class="alt" data-en="チキンサデコ" data-ja="Chicken sadeko">チキンサデコ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="peanut sadeko ピーナッツサデコ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://www.yangtaru.com.np/uploads/menus/01KTKPVSKX4CDAYE67KZB8XKHK.jpg" alt="Peanut sadeko" loading="lazy"><span class="num">No. 21</span></div>
+        <div class="body">
+          <h3 data-en="Peanut sadeko" data-ja="ピーナッツサデコ">Peanut sadeko</h3>
+          <p class="alt" data-en="ピーナッツサデコ" data-ja="Peanut sadeko">ピーナッツサデコ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="chicken choila チキンチョイラ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://dpmuf69hx41zt.cloudfront.net/uploads/yala-restaurant/Yala_Restaurant_Chicken_Choila_c88c1c3c45.jpeg" alt="Chicken choila" loading="lazy"><span class="num">No. 22</span></div>
+        <div class="body">
+          <h3 data-en="Chicken choila" data-ja="チキンチョイラ">Chicken choila</h3>
+          <p class="alt" data-en="チキンチョイラ" data-ja="Chicken choila">チキンチョイラ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="mutton choila マトンチョイラ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://dpmuf69hx41zt.cloudfront.net/uploads/yala-restaurant/Yala_Restaurant_Chicken_Choila_c88c1c3c45.jpeg" alt="Mutton choila" loading="lazy"><span class="num">No. 23</span></div>
+        <div class="body">
+          <h3 data-en="Mutton choila" data-ja="マトンチョイラ">Mutton choila</h3>
+          <p class="alt" data-en="マトンチョイラ" data-ja="Mutton choila">マトンチョイラ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="mutton sukuti マトンスクティ nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://appstation.co.nz/uploads/thehimalayan/IMGfa098b0dafa41e03.jpg" alt="Mutton sukuti" loading="lazy"><span class="num">No. 24</span></div>
+        <div class="body">
+          <h3 data-en="Mutton sukuti" data-ja="マトンスクティ">Mutton sukuti</h3>
+          <p class="alt" data-en="マトンスクティ" data-ja="Mutton sukuti">マトンスクティ</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="chilli chicken チリチキン nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://yellowchilis.com/wp-content/uploads/2022/10/chilli-chicken.jpg" alt="Chilli chicken" loading="lazy"><span class="num">No. 25</span></div>
+        <div class="body">
+          <h3 data-en="Chilli chicken" data-ja="チリチキン">Chilli chicken</h3>
+          <p class="alt" data-en="チリチキン" data-ja="Chilli chicken">チリチキン</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="snacks" data-search="chilli prawn チリ海老 nepali snacks &amp; choila ネパールのおつまみ＆チョイラ">
+        <div class="ph"><img src="https://anjanakitchen.com/wp-content/uploads/2026/08/ak-menu-162-chilli-prawn-640x640.webp" alt="Chilli prawn" loading="lazy"><span class="num">No. 26</span></div>
+        <div class="body">
+          <h3 data-en="Chilli prawn" data-ja="チリ海老">Chilli prawn</h3>
+          <p class="alt" data-en="チリ海老" data-ja="Chilli prawn">チリ海老</p>
+          <p class="catlabel" data-en="Nepali Snacks &amp; Choila" data-ja="ネパールのおつまみ＆チョイラ">Nepali Snacks &amp; Choila</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="specials" id="cat-specials">
+      <h2 data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</h2>
+      <p class="sub" data-en="Home-style Nepali plates you won&#x27;t find on every menu in Osaka." data-ja="大阪では珍しい、家庭の味のネパール料理。">Home-style Nepali plates you won&#x27;t find on every menu in Osaka.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="specials" data-search="bhutan ブタン nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://smartrestro.bmaker.app/assets/uploads/smartrestro-9df1efcca5fe1ab504c2ee4b3ffe8b48.webp" alt="Bhutan" loading="lazy"><span class="num">No. 27</span></div>
+        <div class="body">
+          <h3 data-en="Bhutan" data-ja="ブタン">Bhutan</h3>
+          <p class="alt" data-en="ブタン" data-ja="Bhutan">ブタン</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="chatamari チャタマリ nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://kierunektalerz.pl/wp-content/uploads/2026/10/chatamari-zdjecie.png" alt="Chatamari" loading="lazy"><span class="num">No. 28</span></div>
+        <div class="body">
+          <h3 data-en="Chatamari" data-ja="チャタマリ">Chatamari</h3>
+          <p class="alt" data-en="チャタマリ" data-ja="Chatamari">チャタマリ</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="jeera aalu ジーラアル nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://www.nexlluem.com/images/jeera-aloo.jpg" alt="Jeera aalu" loading="lazy"><span class="num">No. 29</span></div>
+        <div class="body">
+          <h3 data-en="Jeera aalu" data-ja="ジーラアル">Jeera aalu</h3>
+          <p class="alt" data-en="ジーラアル" data-ja="Jeera aalu">ジーラアル</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="bacon jeera aalu ベーコンジーラアル nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://www.nexlluem.com/images/jeera-aloo.jpg" alt="Bacon jeera aalu" loading="lazy"><span class="num">No. 30</span></div>
+        <div class="body">
+          <h3 data-en="Bacon jeera aalu" data-ja="ベーコンジーラアル">Bacon jeera aalu</h3>
+          <p class="alt" data-en="ベーコンジーラアル" data-ja="Bacon jeera aalu">ベーコンジーラアル</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="pani puri パニプリ nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://www.indianflavours.es/web/image/142791" alt="Pani puri" loading="lazy"><span class="num">No. 31</span></div>
+        <div class="body">
+          <h3 data-en="Pani puri" data-ja="パニプリ">Pani puri</h3>
+          <p class="alt" data-en="パニプリ" data-ja="Pani puri">パニプリ</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="fish finger フィッシュフィンガー nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://www.shane.co.jp/files/topics/46385_ext_06_0.jpg" alt="Fish finger" loading="lazy"><span class="num">No. 32</span></div>
+        <div class="body">
+          <h3 data-en="Fish finger" data-ja="フィッシュフィンガー">Fish finger</h3>
+          <p class="alt" data-en="フィッシュフィンガー" data-ja="Fish finger">フィッシュフィンガー</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="potato fry ポテトフライ nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://desicooking.pk/wp-content/uploads/2023/10/Tasty-Fatty-Potato-Fries-07.jpg" alt="Potato fry" loading="lazy"><span class="num">No. 33</span></div>
+        <div class="body">
+          <h3 data-en="Potato fry" data-ja="ポテトフライ">Potato fry</h3>
+          <p class="alt" data-en="ポテトフライ" data-ja="Potato fry">ポテトフライ</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="fried nankuche フライドナンクチェ nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://uzxkkjajyspkrappqhyk.supabase.co/storage/v1/object/public/media/dishes/chicken-pakoda.webp" alt="Fried nankuche" loading="lazy"><span class="num">No. 34</span></div>
+        <div class="body">
+          <h3 data-en="Fried nankuche" data-ja="フライドナンクチェ">Fried nankuche</h3>
+          <p class="alt" data-en="フライドナンクチェ" data-ja="Fried nankuche">フライドナンクチェ</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="potato salad ポテトサラダ nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/potatoes_salad.jpg" alt="Potato salad" loading="lazy"><span class="num">No. 35</span></div>
+        <div class="body">
+          <h3 data-en="Potato salad" data-ja="ポテトサラダ">Potato salad</h3>
+          <p class="alt" data-en="ポテトサラダ" data-ja="Potato salad">ポテトサラダ</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="butter corn バターコーン nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://therecipeboard.com/wp-content/uploads/2025/10/Irresistible_Honey_Butter_Skillet_Corn_1.png" alt="Butter corn" loading="lazy"><span class="num">No. 36</span></div>
+        <div class="body">
+          <h3 data-en="Butter corn" data-ja="バターコーン">Butter corn</h3>
+          <p class="alt" data-en="バターコーン" data-ja="Butter corn">バターコーン</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="specials" data-search="chicken pakoda チキンパコダ nepali specials ネパールスペシャル">
+        <div class="ph"><img src="https://uzxkkjajyspkrappqhyk.supabase.co/storage/v1/object/public/media/dishes/chicken-pakoda.webp" alt="Chicken pakoda" loading="lazy"><span class="num">No. 37</span></div>
+        <div class="body">
+          <h3 data-en="Chicken pakoda" data-ja="チキンパコダ">Chicken pakoda</h3>
+          <p class="alt" data-en="チキンパコダ" data-ja="Chicken pakoda">チキンパコダ</p>
+          <p class="catlabel" data-en="Nepali Specials" data-ja="ネパールスペシャル">Nepali Specials</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="salads" id="cat-salads">
+      <h2 data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</h2>
+      <p class="sub" data-en="Fresh salads, samosa and small sides to round out the table." data-ja="サラダやサモサなど、食卓を彩るサイドメニュー。">Fresh salads, samosa and small sides to round out the table.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="salads" data-search="chatpat チャットパット salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://static.dinenivo.com/nepalese-nomad-co/12915-menu-highlight-4.jpg" alt="Chatpat" loading="lazy"><span class="num">No. 38</span></div>
+        <div class="body">
+          <h3 data-en="Chatpat" data-ja="チャットパット">Chatpat</h3>
+          <p class="alt" data-en="チャットパット" data-ja="Chatpat">チャットパット</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="khadeko aachar カデコアチャール salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://eatout-beta-wp.outlooktraveller.com/wp-content/uploads/2025/06/Untitled-design-18.png" alt="Khadeko aachar" loading="lazy"><span class="num">No. 39</span></div>
+        <div class="body">
+          <h3 data-en="Khadeko aachar" data-ja="カデコアチャール">Khadeko aachar</h3>
+          <p class="alt" data-en="カデコアチャール" data-ja="Khadeko aachar">カデコアチャール</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="cashewnut カシューナッツ salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://foodtolive.com/healthy-blog/wp-content/uploads/sites/3/2021/12/how-to-roast-cashews-nuts-in-the-oven5.jpg" alt="Cashewnut" loading="lazy"><span class="num">No. 40</span></div>
+        <div class="body">
+          <h3 data-en="Cashewnut" data-ja="カシューナッツ">Cashewnut</h3>
+          <p class="alt" data-en="カシューナッツ" data-ja="Cashewnut">カシューナッツ</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="green soyabean (edamame) 枝豆 salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://oishiisaketosakana.com/wp-content/uploads/2025/07/2095bd71ed3c39d8ddb429aeddb11ec1.jpg" alt="Green soyabean (edamame)" loading="lazy"><span class="num">No. 41</span></div>
+        <div class="body">
+          <h3 data-en="Green soyabean (edamame)" data-ja="枝豆">Green soyabean (edamame)</h3>
+          <p class="alt" data-en="枝豆" data-ja="Green soyabean (edamame)">枝豆</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="tandoori chicken salad タンドリーチキンサラダ salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://havebutterwilltravel.com/wp-content/uploads/2022/11/Tandoori-chicken-salad-8-scaled.jpg" alt="Tandoori chicken salad" loading="lazy"><span class="num">No. 42</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori chicken salad" data-ja="タンドリーチキンサラダ">Tandoori chicken salad</h3>
+          <p class="alt" data-en="タンドリーチキンサラダ" data-ja="Tandoori chicken salad">タンドリーチキンサラダ</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="samosa サモサ salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://static.india.com/wp-content/uploads/2026/01/samosa-recipe.jpg" alt="Samosa" loading="lazy"><span class="num">No. 43</span></div>
+        <div class="body">
+          <h3 data-en="Samosa" data-ja="サモサ">Samosa</h3>
+          <p class="alt" data-en="サモサ" data-ja="Samosa">サモサ</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="green salad グリーンサラダ salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://img.myloview.se/canvastavlor/green-salad-700-218723914.jpg" alt="Green salad" loading="lazy"><span class="num">No. 44</span></div>
+        <div class="body">
+          <h3 data-en="Green salad" data-ja="グリーンサラダ">Green salad</h3>
+          <p class="alt" data-en="グリーンサラダ" data-ja="Green salad">グリーンサラダ</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="salads" data-search="caesar salad シーザーサラダ salads &amp; sides サラダ＆サイド">
+        <div class="ph"><img src="https://www.thedailymeal.com/img/gallery/heres-why-texas-roadhouse-croutons-are-so-delicious/the-parmesan-and-herbs-provide-a-rich-umami-depth-and-aroma-1761665240.sm.webp" alt="Caesar salad" loading="lazy"><span class="num">No. 45</span></div>
+        <div class="body">
+          <h3 data-en="Caesar salad" data-ja="シーザーサラダ">Caesar salad</h3>
+          <p class="alt" data-en="シーザーサラダ" data-ja="Caesar salad">シーザーサラダ</p>
+          <p class="catlabel" data-en="Salads &amp; Sides" data-ja="サラダ＆サイド">Salads &amp; Sides</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="noodles" id="cat-noodles">
+      <h2 data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</h2>
+      <p class="sub" data-en="Wok-tossed chowmein, thukpa noodle soup and garlic fried rice." data-ja="チョウメン、トゥクパ、ガーリック炒飯。">Wok-tossed chowmein, thukpa noodle soup and garlic fried rice.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="noodles" data-search="chicken chowmein チキンチョウメン noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://www.pringleapi.com/Documents/30c58cd6-dc36-46db-9ce9-5489d9cd9065/Everest-Houston-Chowmein-chicken.webp" alt="Chicken chowmein" loading="lazy"><span class="num">No. 46</span></div>
+        <div class="body">
+          <h3 data-en="Chicken chowmein" data-ja="チキンチョウメン">Chicken chowmein</h3>
+          <p class="alt" data-en="チキンチョウメン" data-ja="Chicken chowmein">チキンチョウメン</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="noodles" data-search="prawn chowmein 海老チョウメン noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://www.pringleapi.com/Documents/30c58cd6-dc36-46db-9ce9-5489d9cd9065/Everest-Houston-Chowmein-chicken.webp" alt="Prawn chowmein" loading="lazy"><span class="num">No. 47</span></div>
+        <div class="body">
+          <h3 data-en="Prawn chowmein" data-ja="海老チョウメン">Prawn chowmein</h3>
+          <p class="alt" data-en="海老チョウメン" data-ja="Prawn chowmein">海老チョウメン</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="noodles" data-search="thukpa トゥクパ noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://www.aroohatours.com/assets/images/sections/food_6a5f0e3c7fcbc_1bd6942c.avif" alt="Thukpa" loading="lazy"><span class="num">No. 48</span></div>
+        <div class="body">
+          <h3 data-en="Thukpa" data-ja="トゥクパ">Thukpa</h3>
+          <p class="alt" data-en="トゥクパ" data-ja="Thukpa">トゥクパ</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="noodles" data-search="chicken garlic fried rice チキンガーリック炒飯 noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://lanadish.com/wp-content/uploads/2026/02/High_Protein_Crispy_Garlic_Chicken_Fried_Rice_2-1.webp" alt="Chicken garlic fried rice" loading="lazy"><span class="num">No. 49</span></div>
+        <div class="body">
+          <h3 data-en="Chicken garlic fried rice" data-ja="チキンガーリック炒飯">Chicken garlic fried rice</h3>
+          <p class="alt" data-en="チキンガーリック炒飯" data-ja="Chicken garlic fried rice">チキンガーリック炒飯</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="noodles" data-search="basmati rice バスマティライス noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://www.thetravelpalate.com/wp-content/uploads/2021/05/basmati-rice-3.jpg" alt="Basmati rice" loading="lazy"><span class="num">No. 50</span></div>
+        <div class="body">
+          <h3 data-en="Basmati rice" data-ja="バスマティライス">Basmati rice</h3>
+          <p class="alt" data-en="バスマティライス" data-ja="Basmati rice">バスマティライス</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="noodles" data-search="japanese rice 日本米ライス noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://mamamohappy.com/wp-content/uploads/2017/10/3c0f982fc090afe1e2126b550e1d57ba_s.jpg" alt="Japanese rice" loading="lazy"><span class="num">No. 51</span></div>
+        <div class="body">
+          <h3 data-en="Japanese rice" data-ja="日本米ライス">Japanese rice</h3>
+          <p class="alt" data-en="日本米ライス" data-ja="Japanese rice">日本米ライス</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="noodles" data-search="prawn garlic fried rice 海老ガーリック炒飯 noodles &amp; rice 麺＆ご飯">
+        <div class="ph"><img src="https://lanadish.com/wp-content/uploads/2026/02/High_Protein_Crispy_Garlic_Chicken_Fried_Rice_2-1.webp" alt="Prawn garlic fried rice" loading="lazy"><span class="num">No. 52</span></div>
+        <div class="body">
+          <h3 data-en="Prawn garlic fried rice" data-ja="海老ガーリック炒飯">Prawn garlic fried rice</h3>
+          <p class="alt" data-en="海老ガーリック炒飯" data-ja="Prawn garlic fried rice">海老ガーリック炒飯</p>
+          <p class="catlabel" data-en="Noodles &amp; Rice" data-ja="麺＆ご飯">Noodles &amp; Rice</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="sets" id="cat-sets">
+      <h2 data-en="Set Meals" data-ja="セットメニュー">Set Meals</h2>
+      <p class="sub" data-en="Complete plates — naan curry sets and dal bhat, the everyday meal of Nepal." data-ja="ナンカレーセットと、ネパールの日常食ダルバート。">Complete plates — naan curry sets and dal bhat, the everyday meal of Nepal.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="sets" data-search="naan curry 1 set ナンカレー1セット set meals セットメニュー">
+        <div class="ph"><img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-mobile/tix-hotel/images-web/2025/01/05/f3afa6d2-2469-4894-813e-170123275f97-1736029758103-2ad8fc0c2b98b4a89fd2ae7b2edb383e.jpg" alt="Naan curry 1 set" loading="lazy"><span class="num">No. 53</span></div>
+        <div class="body">
+          <h3 data-en="Naan curry 1 set" data-ja="ナンカレー1セット">Naan curry 1 set</h3>
+          <p class="alt" data-en="ナンカレー1セット" data-ja="Naan curry 1 set">ナンカレー1セット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="naan curry 2 set ナンカレー2セット set meals セットメニュー">
+        <div class="ph"><img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-mobile/tix-hotel/images-web/2025/01/05/f3afa6d2-2469-4894-813e-170123275f97-1736029758103-2ad8fc0c2b98b4a89fd2ae7b2edb383e.jpg" alt="Naan curry 2 set" loading="lazy"><span class="num">No. 54</span></div>
+        <div class="body">
+          <h3 data-en="Naan curry 2 set" data-ja="ナンカレー2セット">Naan curry 2 set</h3>
+          <p class="alt" data-en="ナンカレー2セット" data-ja="Naan curry 2 set">ナンカレー2セット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="tandoori chicken set タンドリーチキンセット set meals セットメニュー">
+        <div class="ph"><img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-mobile/tix-hotel/images-web/2025/01/05/f3afa6d2-2469-4894-813e-170123275f97-1736029758103-2ad8fc0c2b98b4a89fd2ae7b2edb383e.jpg" alt="Tandoori chicken set" loading="lazy"><span class="num">No. 55</span></div>
+        <div class="body">
+          <h3 data-en="Tandoori chicken set" data-ja="タンドリーチキンセット">Tandoori chicken set</h3>
+          <p class="alt" data-en="タンドリーチキンセット" data-ja="Tandoori chicken set">タンドリーチキンセット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="cheese naan set チーズナンセット set meals セットメニュー">
+        <div class="ph"><img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-mobile/tix-hotel/images-web/2025/01/05/f3afa6d2-2469-4894-813e-170123275f97-1736029758103-2ad8fc0c2b98b4a89fd2ae7b2edb383e.jpg" alt="Cheese naan set" loading="lazy"><span class="num">No. 56</span></div>
+        <div class="body">
+          <h3 data-en="Cheese naan set" data-ja="チーズナンセット">Cheese naan set</h3>
+          <p class="alt" data-en="チーズナンセット" data-ja="Cheese naan set">チーズナンセット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="dal bhat chicken set ダルバートチキンセット set meals セットメニュー">
+        <div class="ph"><img src="https://img.veenaworld.com/wp-content/uploads/2022/04/Dal-Bhat.jpg" alt="Dal bhat chicken set" loading="lazy"><span class="num">No. 57</span></div>
+        <div class="body">
+          <h3 data-en="Dal bhat chicken set" data-ja="ダルバートチキンセット">Dal bhat chicken set</h3>
+          <p class="alt" data-en="ダルバートチキンセット" data-ja="Dal bhat chicken set">ダルバートチキンセット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="dal bhat mutton set ダルバートマトンセット set meals セットメニュー">
+        <div class="ph"><img src="https://img.veenaworld.com/wp-content/uploads/2022/04/Dal-Bhat.jpg" alt="Dal bhat mutton set" loading="lazy"><span class="num">No. 58</span></div>
+        <div class="body">
+          <h3 data-en="Dal bhat mutton set" data-ja="ダルバートマトンセット">Dal bhat mutton set</h3>
+          <p class="alt" data-en="ダルバートマトンセット" data-ja="Dal bhat mutton set">ダルバートマトンセット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="sets" data-search="dal bhat chicken mutton set ダルバートチキンマトンセット set meals セットメニュー">
+        <div class="ph"><img src="https://img.veenaworld.com/wp-content/uploads/2022/04/Dal-Bhat.jpg" alt="Dal bhat chicken mutton set" loading="lazy"><span class="num">No. 59</span></div>
+        <div class="body">
+          <h3 data-en="Dal bhat chicken mutton set" data-ja="ダルバートチキンマトンセット">Dal bhat chicken mutton set</h3>
+          <p class="alt" data-en="ダルバートチキンマトンセット" data-ja="Dal bhat chicken mutton set">ダルバートチキンマトンセット</p>
+          <p class="catlabel" data-en="Set Meals" data-ja="セットメニュー">Set Meals</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="curries" id="cat-curries">
+      <h2 data-en="Curries" data-ja="カレー">Curries</h2>
+      <p class="sub" data-en="North Indian and Nepali curries, from butter chicken to saag paneer." data-ja="バターチキンからサグパニールまで。">North Indian and Nepali curries, from butter chicken to saag paneer.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="curries" data-search="chicken curry チキンカレー curries カレー">
+        <div class="ph"><img src="https://quickbitebox.com/wp-content/uploads/2026/02/Chicken_Curry_4.webp" alt="Chicken curry" loading="lazy"><span class="num">No. 60</span></div>
+        <div class="body">
+          <h3 data-en="Chicken curry" data-ja="チキンカレー">Chicken curry</h3>
+          <p class="alt" data-en="チキンカレー" data-ja="Chicken curry">チキンカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="nepali chicken curry ネパールチキンカレー curries カレー">
+        <div class="ph"><img src="https://quickbitebox.com/wp-content/uploads/2026/02/Chicken_Curry_4.webp" alt="Nepali chicken curry" loading="lazy"><span class="num">No. 61</span></div>
+        <div class="body">
+          <h3 data-en="Nepali chicken curry" data-ja="ネパールチキンカレー">Nepali chicken curry</h3>
+          <p class="alt" data-en="ネパールチキンカレー" data-ja="Nepali chicken curry">ネパールチキンカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="saag chicken curry サグチキンカレー curries カレー">
+        <div class="ph"><img src="https://www.sophiarecipe.com/wp-content/uploads/2025/02/chini1_39852_Capture_the_essence_of_This_Light_and_refreshing___69a9eca5-6bca-4b51-b3c4-2dc83a56b9d7.jpg" alt="Saag chicken curry" loading="lazy"><span class="num">No. 62</span></div>
+        <div class="body">
+          <h3 data-en="Saag chicken curry" data-ja="サグチキンカレー">Saag chicken curry</h3>
+          <p class="alt" data-en="サグチキンカレー" data-ja="Saag chicken curry">サグチキンカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="vegetables curry 野菜カレー curries カレー">
+        <div class="ph"><img src="https://tandoor.com.sg/wp-content/uploads/2025/06/indian-mixed-vegetable-curry-recipe-1750140399.jpg" alt="Vegetables curry" loading="lazy"><span class="num">No. 63</span></div>
+        <div class="body">
+          <h3 data-en="Vegetables curry" data-ja="野菜カレー">Vegetables curry</h3>
+          <p class="alt" data-en="野菜カレー" data-ja="Vegetables curry">野菜カレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="keema curry キーマカレー curries カレー">
+        <div class="ph"><img src="https://thefamilycooking.com/wp-content/uploads/2026/02/15-Keema-Curry-819x1024.png" alt="Keema curry" loading="lazy"><span class="num">No. 64</span></div>
+        <div class="body">
+          <h3 data-en="Keema curry" data-ja="キーマカレー">Keema curry</h3>
+          <p class="alt" data-en="キーマカレー" data-ja="Keema curry">キーマカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="dal curry ダルカレー curries カレー">
+        <div class="ph"><img src="https://indiancookingrecipes.com/wp-content/uploads/2025/12/19-Indian-Main-Course-Recipes-Popular-Family-Dinners-5.-Dal-Tadka-0.webp" alt="Dal curry" loading="lazy"><span class="num">No. 65</span></div>
+        <div class="body">
+          <h3 data-en="Dal curry" data-ja="ダルカレー">Dal curry</h3>
+          <p class="alt" data-en="ダルカレー" data-ja="Dal curry">ダルカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="prawn curry 海老カレー curries カレー">
+        <div class="ph"><img src="https://rosemaryconley.com/wp-content/uploads/Prawn-Curry-760x630.png" alt="Prawn curry" loading="lazy"><span class="num">No. 66</span></div>
+        <div class="body">
+          <h3 data-en="Prawn curry" data-ja="海老カレー">Prawn curry</h3>
+          <p class="alt" data-en="海老カレー" data-ja="Prawn curry">海老カレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="saag paneer curry サグパニールカレー curries カレー">
+        <div class="ph"><img src="https://thehungrygoddess.com/wp-content/uploads/2025/06/Spiced-Saag-Paneer-Curry.jpg" alt="Saag paneer curry" loading="lazy"><span class="num">No. 67</span></div>
+        <div class="body">
+          <h3 data-en="Saag paneer curry" data-ja="サグパニールカレー">Saag paneer curry</h3>
+          <p class="alt" data-en="サグパニールカレー" data-ja="Saag paneer curry">サグパニールカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="butter chicken curry バターチキンカレー curries カレー">
+        <div class="ph"><img src="https://curvycooking.com/recipes/butter-chicken.png" alt="Butter chicken curry" loading="lazy"><span class="num">No. 68</span></div>
+        <div class="body">
+          <h3 data-en="Butter chicken curry" data-ja="バターチキンカレー">Butter chicken curry</h3>
+          <p class="alt" data-en="バターチキンカレー" data-ja="Butter chicken curry">バターチキンカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="curries" data-search="mutton curry マトンカレー curries カレー">
+        <div class="ph"><img src="https://www.awesomecuisine.com/wp-content/uploads/2011/12/Mutton-Curry-480x384.jpg" alt="Mutton curry" loading="lazy"><span class="num">No. 69</span></div>
+        <div class="body">
+          <h3 data-en="Mutton curry" data-ja="マトンカレー">Mutton curry</h3>
+          <p class="alt" data-en="マトンカレー" data-ja="Mutton curry">マトンカレー</p>
+          <p class="catlabel" data-en="Curries" data-ja="カレー">Curries</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="menu-cat" data-cat="naan" id="cat-naan">
+      <h2 data-en="Naan" data-ja="ナン">Naan</h2>
+      <p class="sub" data-en="Baked fresh in the tandoor for every order — plain to blue cheese." data-ja="注文ごとにタンドールで焼く、焼きたてナン。">Baked fresh in the tandoor for every order — plain to blue cheese.</p>
+      <div class="dishes">
+      <article class="dish" data-cat="naan" data-search="plain naan プレーンナン naan ナン">
+        <div class="ph"><img src="https://pricelisto-files.s3.us-east-2.amazonaws.com/bombay-grill-hr/obini-naan.jpeg" alt="Plain naan" loading="lazy"><span class="num">No. 70</span></div>
+        <div class="body">
+          <h3 data-en="Plain naan" data-ja="プレーンナン">Plain naan</h3>
+          <p class="alt" data-en="プレーンナン" data-ja="Plain naan">プレーンナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="butter naan バターナン naan ナン">
+        <div class="ph"><img src="https://www.swastya.ai/recipes/healthy-butter-naan.jpg" alt="Butter naan" loading="lazy"><span class="num">No. 71</span></div>
+        <div class="body">
+          <h3 data-en="Butter naan" data-ja="バターナン">Butter naan</h3>
+          <p class="alt" data-en="バターナン" data-ja="Butter naan">バターナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="garlic naan ガーリックナン naan ナン">
+        <div class="ph"><img src="https://www.littleindiajaco.com/images/10.jpg" alt="Garlic naan" loading="lazy"><span class="num">No. 72</span></div>
+        <div class="body">
+          <h3 data-en="Garlic naan" data-ja="ガーリックナン">Garlic naan</h3>
+          <p class="alt" data-en="ガーリックナン" data-ja="Garlic naan">ガーリックナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="walnut naan くるみナン naan ナン">
+        <div class="ph"><img src="https://bg.flavelo.com/uploads/recipe/53/rumos-dios-naan-allo-1200w.webp" alt="Walnut naan" loading="lazy"><span class="num">No. 73</span></div>
+        <div class="body">
+          <h3 data-en="Walnut naan" data-ja="くるみナン">Walnut naan</h3>
+          <p class="alt" data-en="くるみナン" data-ja="Walnut naan">くるみナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="honey sesame naan はちみつセサミナン naan ナン">
+        <div class="ph"><img src="https://www.halfbakedharvest.com/wp-content/uploads/2023/02/Sesame-Gouda-Stuffed-Naan-with-Honey-5.jpg" alt="Honey sesame naan" loading="lazy"><span class="num">No. 74</span></div>
+        <div class="body">
+          <h3 data-en="Honey sesame naan" data-ja="はちみつセサミナン">Honey sesame naan</h3>
+          <p class="alt" data-en="はちみつセサミナン" data-ja="Honey sesame naan">はちみつセサミナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="cheese naan チーズナン naan ナン">
+        <div class="ph"><img src="https://img.menuwing.org/_v/w1920q75/restaurants/cmuitpneq00000agm3lt81975/products/imageurl-a9ea1373-4f24-4cbd-baa5-2d758d5a6867.jpg" alt="Cheese naan" loading="lazy"><span class="num">No. 75</span></div>
+        <div class="body">
+          <h3 data-en="Cheese naan" data-ja="チーズナン">Cheese naan</h3>
+          <p class="alt" data-en="チーズナン" data-ja="Cheese naan">チーズナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="honey cheese naan はちみつチーズナン naan ナン">
+        <div class="ph"><img src="https://img.menuwing.org/_v/w1920q75/restaurants/cmuitpneq00000agm3lt81975/products/imageurl-a9ea1373-4f24-4cbd-baa5-2d758d5a6867.jpg" alt="Honey cheese naan" loading="lazy"><span class="num">No. 76</span></div>
+        <div class="body">
+          <h3 data-en="Honey cheese naan" data-ja="はちみつチーズナン">Honey cheese naan</h3>
+          <p class="alt" data-en="はちみつチーズナン" data-ja="Honey cheese naan">はちみつチーズナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      <article class="dish" data-cat="naan" data-search="blue cheese naan ブルーチーズナン naan ナン">
+        <div class="ph"><img src="https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYTU0ZDhkODZlYmYwMGU2Yzc0NjVlZTZmYmY2YWQwNGQvZDAzZTUyYjNjOGFmMTlkOGZhODIyMmUyM2VmZDljZmEuanBlZw==" alt="Blue cheese naan" loading="lazy"><span class="num">No. 77</span></div>
+        <div class="body">
+          <h3 data-en="Blue cheese naan" data-ja="ブルーチーズナン">Blue cheese naan</h3>
+          <p class="alt" data-en="ブルーチーズナン" data-ja="Blue cheese naan">ブルーチーズナン</p>
+          <p class="catlabel" data-en="Naan" data-ja="ナン">Naan</p>
+        </div>
+      </article>
+      </div>
+    </section>
+    <p class="no-results" id="no-results"
+       data-en="No dish matches that search. Try “momo”, “curry” or “naan” — or call us and ask what’s cooking."
+       data-ja="該当する料理がありません。「モモ」「カレー」「ナン」で検索するか、お電話でお問い合わせください。">No dish matches that search. Try “momo”, “curry” or “naan” — or call us and ask what’s cooking.</p>
+    <p class="photo-note"
+       data-en="Food photos are illustrative — come and see the real thing, fresh from our kitchen. Prices are shown in the shop; call us and we’ll happily talk you through today’s sets."
+       data-ja="料理写真はイメージです。ぜひ店頭で出来たてをご覧ください。価格は店頭でご案内しています。本日のセットもお電話でお気軽にどうぞ。">Food photos are illustrative — come and see the real thing, fresh from our kitchen. Prices are shown in the shop; call us and we’ll happily talk you through today’s sets.</p>
+    <div class="menu-note">
+      <p data-en="Hungry already? Call ahead for takeaway, or book a table for dinner — the tandoor is hot from 17:00."
+         data-ja="お腹がすきましたか？テイクアウトのご注文も、ディナーのご予約もお電話でどうぞ。タンドールは17:00から熱々です。">Hungry already? Call ahead for takeaway, or book a table for dinner — the tandoor is hot from 17:00.</p>
+      <a href="tel:+81661105474" data-en="☎ 06-6110-5474" data-ja="☎ 06-6110-5474">☎ 06-6110-5474</a>
+    </div>
+    <div style="height:56px"></div>
+  </div>
+</main>
+
+<!-- ============ ABOUT ============ -->
+<main class="page" id="page-about">
+  <div class="wrap page-head">
+    <div class="about-logo-row">
+      <img src="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMFqynRIvYqs-_KYUeJtL-e5fYRqf24ikjdyp9Hzwd09xTqQLT4P8FMxTymRGBN6iLnThj18CsmOWzeZz1D8EabQqiWyJy61ehFE7Iy_uB4XwYcbtRqJIbI5Yy9naZvLZIWWX99ng" alt="Bhok Lagyo Rakshi logo">
+      <div>
+        <p class="kicker" data-en="About us" data-ja="お店について">About us</p>
+        <h2 style="margin:0" data-en="A charcoal-grilled spice dining hall" data-ja="炭焼きスパイス食堂">A charcoal-grilled spice dining hall</h2>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:22px"
+       data-en="Bhok Lagyo Rakshi is a Nepalese-run Indian restaurant in Fukushima, Osaka — a small charcoal-grilled spice dining hall (炭焼きスパイス食堂, as our sign says) serving the food of Nepal and North India side by side."
+       data-ja="ボクラギョロクシーは、大阪・福島にあるネパール人経営のインド料理店。看板のとおり「炭焼きスパイス食堂」として、ネパールと北インドの料理を並べてお出ししています。">Bhok Lagyo Rakshi is a Nepalese-run Indian restaurant in Fukushima, Osaka — a small charcoal-grilled spice dining hall (炭焼きスパイス食堂, as our sign says) serving the food of Nepal and North India side by side.</p>
+  </div>
+
+  <div class="name-strip">
+    <div class="wrap name-in">
+      <div class="name-cell">
+        <div class="word">भोक लाग्यो · Bhok lagyo</div>
+        <p data-en="In Nepali it simply means “I’m hungry.” That’s the whole idea of this place — come hungry, leave happy."
+           data-ja="ネパール語で「お腹がすいた」という意味。その言葉どおり、空腹で来て、満足して帰れるお店です。">In Nepali it simply means “I’m hungry.” That’s the whole idea of this place — come hungry, leave happy.</p>
+      </div>
+      <div class="name-cell">
+        <div class="word">रक्सी · Rakshi</div>
+        <p data-en="Rakshi is Nepal’s traditional spirit, shared with food and friends back home. Ask us what’s pouring with dinner."
+           data-ja="ラクシはネパールの伝統的なお酒。食事や仲間と一緒に楽しむものです。ディナーのお供にどうぞ。">Rakshi is Nepal’s traditional spirit, shared with food and friends back home. Ask us what’s pouring with dinner.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="feature">
+    <div class="wrap feature-in">
+      <img class="main" src="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMNFiBb_AnNHmGEcIiVJ8nuI8Y7OPjw2LeoAhWsmj1jaBtzQRapOYHQ99fb94hM3P5h2lQeSkOwya4dIMvq7zBlv3uWUXW7G1aIyWtgSFsA9nad-BOdUwFuskwQhHXK11I8p1fpUA" alt="Bhok Lagyo Rakshi storefront in Fukushima, Osaka — logo sign, Nepal flags and lunch menu board outside">
+      <div>
+        <p class="kicker" data-en="Why Bhok Lagyo Rakshi" data-ja="選ばれる理由">Why Bhok Lagyo Rakshi</p>
+        <h2 data-en="Small kitchen, big welcome" data-ja="小さなお店、大きなおもてなし">Small kitchen, big welcome</h2>
+        <ul>
+          <li><span class="tick">✓</span><span data-en="<b>Loved locally</b> — 4.5 stars from 92 Google reviews, with curry and cheese naan singled out again and again."
+            data-ja="<b>地元で愛される味</b> — Google口コミ92件で4.5星。カレーとチーズナンが何度も絶賛されています。"><b>Loved locally</b> — 4.5 stars from 92 Google reviews, with curry and cheese naan singled out again and again.</span></li>
+          <li><span class="tick">✓</span><span data-en="<b>Two kitchens in one</b> — home-style Nepali dishes like momo, choila and dal bhat beside North Indian curries and tandoori grill, so everyone at the table finds their plate."
+            data-ja="<b>2つの味がひとつに</b> — モモ、チョイラ、ダルバートなど家庭のネパール料理と、北インドカレーやタンドリー。みんなが好きな一皿に出会えます。"><b>Two kitchens in one</b> — home-style Nepali dishes like momo, choila and dal bhat beside North Indian curries and tandoori grill, so everyone at the table finds their plate.</span></li>
+          <li><span class="tick">✓</span><span data-en="<b>Honest prices</b> — most guests spend ¥1,000–2,000, lunch or dinner."
+            data-ja="<b>安心の価格</b> — ランチもディナーも、だいたい1人 ¥1,000〜2,000 です。"><b>Honest prices</b> — most guests spend ¥1,000–2,000, lunch or dinner.</span></li>
+          <li><span class="tick">✓</span><span data-en="<b>Dine in or take away</b> — eat with us in Fukushima, one stop from Umeda, or call ahead and take it home. (No delivery.)"
+            data-ja="<b>店内でもテイクアウトでも</b> — 梅田から一駅の福島でゆっくり、またはお電話でテイクアウトをどうぞ。（デリバリーは行っておりません）"><b>Dine in or take away</b> — eat with us in Fukushima, one stop from Umeda, or call ahead and take it home. (No delivery.)</span></li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="#menu" data-en="See the full menu" data-ja="メニューを見る">See the full menu</a>
+          <a class="btn ghost" href="tel:+81661105474" data-en="Book by phone" data-ja="電話で予約">Book by phone</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <p class="kicker" data-en="Opening hours" data-ja="営業時間">Opening hours</p>
+        <h2 data-en="When to come" data-ja="営業時間のご案内">When to come</h2>
+        <div class="big-times">
+          <div class="time-box"><div class="t">11:00–15:00</div><div class="l" data-en="Lunch · daily" data-ja="ランチ · 毎日">Lunch · daily</div></div>
+          <div class="time-box"><div class="t">17:00–22:30</div><div class="l" data-en="Dinner · Tue–Sun" data-ja="ディナー · 火〜日">Dinner · Tue–Sun</div></div>
+        </div>
+        <p class="sub" style="margin:0"
+           data-en="Lunch every day; dinner Tuesday to Sunday (Monday is lunch only). Hours can change on holidays — a quick call before a special trip is always a good idea."
+           data-ja="ランチは毎日、ディナーは火曜から日曜まで（月曜はランチのみ）。祝日などは時間が変わる場合がありますので、遠くからお越しの際はお電話でご確認ください。">Lunch every day; dinner Tuesday to Sunday (Monday is lunch only). Hours can change on holidays — a quick call before a special trip is always a good idea.</p>
+      </div>
+      <div>
+        <p class="kicker" data-en="Find us" data-ja="アクセス">Find us</p>
+        <h2 data-en="In Fukushima, Osaka" data-ja="大阪・福島にて">In Fukushima, Osaka</h2>
+        <div class="visit-card">
+          <div class="visit-body">
+            <p><strong>Bhok Lagyo Rakshi</strong><br>
+            <span data-en="1F, 7-13-2 Fukushima, Fukushima-ku, Osaka 553-0003"
+                  data-ja="〒553-0003 大阪府大阪市福島区福島7-13-2 1階">1F, 7-13-2 Fukushima, Fukushima-ku, Osaka 553-0003</span></p>
+            <p class="addr-jp">〒553-0003 大阪府大阪市福島区福島7-13-2 1階</p>
+            <p>☎ <a href="tel:+81661105474" style="font-weight:800;text-decoration:none">06-6110-5474</a></p>
+            <div class="visit-actions">
+              <a class="btn primary" href="https://maps.app.goo.gl/sQ5FSdVissFFKK1B9" target="_blank" rel="noopener"
+                 data-en="Open in Google Maps" data-ja="Googleマップで開く">Open in Google Maps</a>
+              <a class="btn ghost" href="#home" data-en="Hours &amp; map" data-ja="営業時間・地図">Hours &amp; map</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer>
-  <div class="wrap foot-in">
-    <span class="brand">Bhok Lagyo <em>Rakshi</em></span>
-    <span data-en="Nepali &amp; North Indian kitchen · Fukushima, Osaka · 06-6110-5474"
-          data-ja="ネパール＆北インド料理 · 大阪・福島 · 06-6110-5474">Nepali &amp; North Indian kitchen · Fukushima, Osaka · 06-6110-5474</span>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="https://lh3.googleusercontent.com/gpms-cs-s/AOkcUvMFqynRIvYqs-_KYUeJtL-e5fYRqf24ikjdyp9Hzwd09xTqQLT4P8FMxTymRGBN6iLnThj18CsmOWzeZz1D8EabQqiWyJy61ehFE7Iy_uB4XwYcbtRqJIbI5Yy9naZvLZIWWX99ng" alt="Bhok Lagyo Rakshi logo">
+          <span class="bname">Bhok Lagyo <em>Rakshi</em></span>
+        </div>
+        <p data-en="Nepali &amp; North Indian kitchen in Fukushima, Osaka. Come hungry, leave happy."
+           data-ja="大阪・福島のネパール＆北インド料理。空腹で来て、満足して帰れるお店です。">Nepali &amp; North Indian kitchen in Fukushima, Osaka. Come hungry, leave happy.</p>
+      </div>
+      <div>
+        <h4 data-en="Explore" data-ja="サイト案内">Explore</h4>
+        <p><a href="#home" data-en="Home" data-ja="ホーム">Home</a><br>
+        <a href="#menu" data-en="Menu — all 77 dishes" data-ja="メニュー — 全77品">Menu — all 77 dishes</a><br>
+        <a href="#about" data-en="About Us" data-ja="お店について">About Us</a><br>
+        <a href="https://maps.app.goo.gl/sQ5FSdVissFFKK1B9" target="_blank" rel="noopener" data-en="Open in Google Maps →" data-ja="Googleマップで開く →">Open in Google Maps →</a></p>
+      </div>
+      <div>
+        <h4 data-en="Hours &amp; contact" data-ja="営業時間・お問い合わせ">Hours &amp; contact</h4>
+        <p><span data-en="Lunch 11:00–15:00 daily<br>Dinner 17:00–22:30 Tue–Sun" data-ja="ランチ 11:00–15:00 毎日<br>ディナー 17:00–22:30 火〜日">Lunch 11:00–15:00 daily<br>Dinner 17:00–22:30 Tue–Sun</span><br>
+        〒553-0003 <span data-en="1F, 7-13-2 Fukushima, Fukushima-ku, Osaka" data-ja="大阪府大阪市福島区福島7-13-2 1階">1F, 7-13-2 Fukushima, Fukushima-ku, Osaka</span><br>
+        ☎ <a href="tel:+81661105474">06-6110-5474</a></p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© Bhok Lagyo Rakshi</span>
+      <span data-en="Food photos are illustrative." data-ja="料理写真はイメージです。">Food photos are illustrative.</span>
+    </div>
   </div>
 </footer>
+
+<div class="callbar">
+  <a class="c1" href="tel:+81661105474" data-en="☎ Call the shop" data-ja="☎ お店に電話">☎ Call the shop</a>
+  <a class="c2" href="https://maps.app.goo.gl/sQ5FSdVissFFKK1B9" target="_blank" rel="noopener"
+     data-en="Directions →" data-ja="道順を見る →">Directions →</a>
+</div>
 
 <script>
 (function(){
   var lang = "en";
+  var filter = "all";
   var STR = {
     openLunch:{en:"Open now · lunch until 15:00", ja:"営業中 · ランチは15:00まで"},
     openDinner:{en:"Open now · dinner until 22:30", ja:"営業中 · ディナーは22:30まで"},
@@ -283,7 +1317,8 @@ footer .brand{color:var(--paper)}
     between:{en:"Lunch break · dinner from 17:00", ja:"休憩中 · ディナーは17:00から"},
     afterDinner:{en:"Closed · opens tomorrow 11:00", ja:"閉店 · 明日11:00オープン"},
     monEvening:{en:"Closed tonight · opens tomorrow 11:00", ja:"今夜はお休み · 明日11:00オープン"},
-    today:{en:"Today", ja:"今日"}
+    today:{en:"Today", ja:"今日"},
+    dishes:{en:function(n){return n + (n===1?" dish":" dishes");}, ja:function(n){return n + "品";}}
   };
   function tokyoNow(){
     return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
@@ -296,12 +1331,11 @@ footer .brand{color:var(--paper)}
     if (mins < 1020) return day === 1 ? "monEvening" : "between";
     return "afterDinner";
   }
-  function render(){
+  function renderStatus(){
     var now = tokyoNow(), key = statusKey(now);
     document.getElementById("open-text").textContent = STR[key][lang];
     document.getElementById("open-dot").className = "dot" + (key.indexOf("open")===0 ? " open" : "");
-    var rows = document.querySelectorAll("#hours-table tr");
-    rows.forEach(function(r){
+    document.querySelectorAll("#hours-table tr").forEach(function(r){
       var isToday = parseInt(r.getAttribute("data-day"),10) === now.getDay();
       r.classList.toggle("today", isToday);
       var old = r.querySelector(".tag"); if (old) old.remove();
@@ -312,6 +1346,63 @@ footer .brand{color:var(--paper)}
       }
     });
   }
+
+  /* ---- menu filter + search ---- */
+  var searchEl = document.getElementById("menu-search");
+  function applyFilter(){
+    var q = searchEl.value.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll(".menu-cat").forEach(function(sec){
+      var catMatch = filter === "all" || sec.getAttribute("data-cat") === filter;
+      var secShown = 0;
+      sec.querySelectorAll(".dish").forEach(function(card){
+        var hit = catMatch && (!q || card.getAttribute("data-search").indexOf(q) !== -1);
+        card.style.display = hit ? "" : "none";
+        if (hit) secShown++;
+      });
+      sec.style.display = secShown ? "" : "none";
+      shown += secShown;
+    });
+    document.getElementById("no-results").style.display = shown ? "none" : "block";
+    document.getElementById("menu-count").textContent = STR.dishes[lang](shown);
+    document.querySelectorAll("#chips .chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-filter") === filter);
+    });
+  }
+  document.querySelectorAll("#chips .chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      filter = c.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+  searchEl.addEventListener("input", applyFilter);
+
+  /* ---- page routing: #home / #menu / #menu-<category> / #about ---- */
+  var CATS = ["tandoori","momo","snacks","specials","salads","noodles","sets","curries","naan"];
+  function route(){
+    var hash = (location.hash || "#home").replace("#","");
+    var page = "home";
+    if (hash === "menu" || hash.indexOf("menu-") === 0){
+      page = "menu";
+      var cat = hash.slice(5);
+      if (CATS.indexOf(cat) !== -1) filter = cat;
+      else if (hash === "menu") filter = "all";
+      applyFilter();
+    } else if (hash === "about"){
+      page = "about";
+    }
+    ["home","menu","about"].forEach(function(p){
+      document.getElementById("page-" + p).classList.toggle("active", p === page);
+    });
+    document.querySelectorAll("nav a.pagelink").forEach(function(a){
+      if (a.getAttribute("data-page") === page) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---- language ---- */
   function setLang(next){
     lang = next;
     document.documentElement.lang = next === "ja" ? "ja" : "en";
@@ -320,12 +1411,16 @@ footer .brand{color:var(--paper)}
     document.querySelectorAll("[data-en]").forEach(function(el){
       el.innerHTML = el.getAttribute(next==="ja" ? "data-ja" : "data-en");
     });
-    render();
+    searchEl.placeholder = searchEl.getAttribute(next==="ja" ? "data-ja-ph" : "data-en-ph");
+    renderStatus();
+    applyFilter();
   }
   document.getElementById("lang-en").addEventListener("click", function(){ setLang("en"); });
   document.getElementById("lang-ja").addEventListener("click", function(){ setLang("ja"); });
-  render();
-  setInterval(render, 60000);
+
+  route();
+  renderStatus();
+  setInterval(renderStatus, 60000);
 })();
 </script>
 </body>
